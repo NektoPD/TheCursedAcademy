@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace AudioLogic
 {
@@ -13,13 +14,25 @@ namespace AudioLogic
         private const float MinimumAttenuation = -80f;
         private readonly float _defaultValue = 0f;
 
-        [SerializeField] private UnityEngine.Audio.AudioMixer _audioMixer;
+        [SerializeField] private AudioMixer _audioMixer;
 
         private AudioSaver _audioSaver;
 
         private void Awake()
         {
             _audioSaver = GetComponent<AudioSaver>();
+        }
+
+        internal void ApplySavedSettings(AudioSetting settings) => ApplySavedSettings(_audioMixer, settings);
+
+        internal static void ApplySavedSettings(AudioMixer mixer, AudioSetting settings)
+        {
+            if (mixer == null || settings == null)
+                return;
+
+            mixer.SetFloat(MasterVolume, settings.MasterVolume);
+            mixer.SetFloat(AmbientVolume, settings.AmbientVolume);
+            mixer.SetFloat(SfxVolume, settings.SfxVolume);
         }
 
         public void ChangeAmbientVolume(float volume)

@@ -1,5 +1,6 @@
 using Agava.WebUtility;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 namespace AudioLogic
@@ -17,6 +18,7 @@ namespace AudioLogic
         [SerializeField] private int _idGameScene;
 
         private AudioSource _source;
+        private AudioMixerGroup _sfxGroup;
 
         private void Awake()
         {
@@ -32,6 +34,25 @@ namespace AudioLogic
 
             s_instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+
+        private void Start()
+        {
+            AudioMixer mixer = _source.outputAudioMixerGroup?.audioMixer;
+            if (mixer == null)
+                return;
+
+            Audio.ApplySavedSettings(mixer, AudioSaver.Load());
+
+            AudioMixerGroup[] groups = mixer.FindMatchingGroups("SFX");
+            if (groups.Length > 0)
+                _sfxGroup = groups[0];
+        }
+
+        internal static void RouteSfx(AudioSource source)
+        {
+            if (source.outputAudioMixerGroup == null && s_instance != null)
+                source.outputAudioMixerGroup = s_instance._sfxGroup;
         }
 
         private void OnEnable()

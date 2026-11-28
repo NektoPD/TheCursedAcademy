@@ -10,18 +10,16 @@ namespace AudioLogic
         [SerializeField] private Slider _ambientVolume;
         [SerializeField] private Slider _sfxVolume;
 
-        private AudioSaver _audioSaver;
         private Audio _audio;
 
         private void Awake()
         {
             _audio = GetComponent<Audio>();
-            _audioSaver = GetComponent<AudioSaver>();
         }
 
         private void Start()
         {
-            AudioSetting settings = _audioSaver.Load();
+            AudioSetting settings = AudioSaver.Load();
 
             if (settings == null)
                 return;
@@ -31,7 +29,7 @@ namespace AudioLogic
                 Audio.GetLinearVolume(settings.AmbientVolume),
                 Audio.GetLinearVolume(settings.SfxVolume));
 
-            ApplyAudioSetting(linearSettings);
+            _audio.ApplySavedSettings(settings);
             ApplySlidersSettings(linearSettings);
         }
 
@@ -42,11 +40,5 @@ namespace AudioLogic
             _sfxVolume.SetValueWithoutNotify(setting.SfxVolume);
         }
 
-        private void ApplyAudioSetting(AudioSetting setting)
-        {
-            _audio.ChangeMasterVolume(setting.MasterVolume);
-            _audio.ChangeAmbientVolume(setting.AmbientVolume);
-            _audio.ChangeSfxVolume(setting.SfxVolume);
-        }
     }
 }

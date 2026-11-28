@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using AudioLogic;
 using Data;
 using DG.Tweening;
 using Items.Enums;
@@ -569,6 +570,7 @@ namespace UI.FortuneWheel
                 _audioSource.playOnAwake = false;
             }
 
+            AudioSingleton.RouteSfx(_audioSource);
             return _audioSource;
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using AudioLogic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -207,6 +208,7 @@ namespace UI.FortuneWheel
             }
 
             _audioSource.ignoreListenerPause = true;
+            AudioSingleton.RouteSfx(_audioSource);
             return _audioSource;
         }
 

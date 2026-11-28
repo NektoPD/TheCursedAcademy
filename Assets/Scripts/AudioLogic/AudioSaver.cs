@@ -8,15 +8,15 @@ namespace AudioLogic
         private const string AmbientKey = "Ambient_volume";
         private const string SfxKey = "Sfx_volume";
 
-        private readonly float _defaultValue = -1000f;
+        private const float MissingVolume = -1000f;
 
-        public AudioSetting Load()
+        public static AudioSetting Load()
         {
-            float master = PlayerPrefs.GetFloat(MasterKey, _defaultValue);
-            float ambient = PlayerPrefs.GetFloat(AmbientKey, _defaultValue);
-            float sfx = PlayerPrefs.GetFloat(SfxKey, _defaultValue);
+            float master = PlayerPrefs.GetFloat(MasterKey, MissingVolume);
+            float ambient = PlayerPrefs.GetFloat(AmbientKey, MissingVolume);
+            float sfx = PlayerPrefs.GetFloat(SfxKey, MissingVolume);
 
-            if (master == _defaultValue || ambient == _defaultValue || sfx == _defaultValue)
+            if (master == MissingVolume || ambient == MissingVolume || sfx == MissingVolume)
                 return null;
 
             return new (master, ambient, sfx);
