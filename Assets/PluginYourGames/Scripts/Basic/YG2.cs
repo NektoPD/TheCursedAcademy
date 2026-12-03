@@ -60,8 +60,14 @@ namespace YG
                 isFirstGameSession = true;
             }
 
-            iPlatform = new PlatformYG2();
             iPlatformNoRealization = new PlatformYG2NoRealization();
+#if CURSED_ITCH
+            iPlatform = iPlatformNoRealization;
+            syncInitSDKComplete = true;
+            AwakeInit();
+            StartInit();
+#else
+            iPlatform = new PlatformYG2();
 
             GameObject YGObj = new GameObject() { name = "YG2Instance" };
             MonoBehaviour.DontDestroyOnLoad(YGObj);
@@ -74,6 +80,7 @@ namespace YG
             {
                 AwakeInit();
             }
+#endif
         }
 
         private static void AwakeInit()

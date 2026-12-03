@@ -7,9 +7,14 @@
     public class ProcessBuild : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
         public static string BuildPath { get; private set; } = string.Empty;
+        internal static bool SkipForItch { get; set; }
+
         public int callbackOrder => -1000;
         public void OnPreprocessBuild(BuildReport report)
         {
+            if (SkipForItch)
+                return;
+
             int.TryParse(BuildLog.ReadProperty("Build number"), out int buildNumInt);
             buildNumInt += 1;
             YG2.infoYG.Basic.buildNumber = buildNumInt;
@@ -28,6 +33,9 @@
 
         public void OnPostprocessBuild(BuildReport report)
         {
+            if (SkipForItch)
+                return;
+
             ModifyBuild.ModifyIndex();
 
             if (YG2.infoYG.Basic.archivingBuild)

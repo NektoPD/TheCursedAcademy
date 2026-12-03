@@ -175,7 +175,11 @@ namespace UI.FortuneWheel
 
             SetIcon(null);
             _confirmationPending = true;
+#if CURSED_ITCH
+            _claimButton.gameObject.SetActive(false);
+#else
             _claimButton.interactable = !batch;
+#endif
             OpenUnscaledTime();
             PlayShowSound();
         }
@@ -286,8 +290,14 @@ namespace UI.FortuneWheel
                 _scrollTween = null;
             }
 
+#if CURSED_ITCH
+            yield return new WaitForSecondsRealtime(1.2f);
+            _presentationRoutine = null;
+            OnClaimPressed();
+#else
             _presentationRoutine = null;
             _claimButton.interactable = true;
+#endif
         }
 
         private void RebuildRewardLayout()

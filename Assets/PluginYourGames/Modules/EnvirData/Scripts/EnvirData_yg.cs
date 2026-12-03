@@ -43,7 +43,9 @@
         [InitYG_0]
         private static void InitEnvirData()
         {
-#if !UNITY_EDITOR
+#if CURSED_ITCH
+            envir.language = "en";
+#elif !UNITY_EDITOR
             Message("Init Envir inGame");
             iPlatform.InitEnirData();
 #else

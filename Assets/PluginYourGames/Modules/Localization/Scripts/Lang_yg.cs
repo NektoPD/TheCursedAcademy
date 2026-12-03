@@ -17,6 +17,9 @@ namespace YG
 #if UNITY_EDITOR
             onSwitchLang = null;  // Reset static for ESC
 #endif
+#if CURSED_ITCH
+            lang = "en";
+#else
             if (infoYG.Localization.setLanguageMod == InfoYG.LocalizationSettings.SetLangMod.DoNotChangeLanguageStartup)
             {
                 return;
@@ -37,6 +40,7 @@ namespace YG
                     lang = LocalStorage.GetKey(LANG_KEY);
                 }
             }
+#endif
         }
 
         [StartYG]
@@ -47,7 +51,9 @@ namespace YG
 
         public static void GetLanguage()
         {
-#if !UNITY_EDITOR
+#if CURSED_ITCH
+            lang = "en";
+#elif !UNITY_EDITOR
             lang = iPlatform.GetLanguage();
 #else
             string langSim = infoYG.Simulation.language;
@@ -68,9 +74,14 @@ namespace YG
 
         public static void SwitchLanguage(string language)
         {
+#if CURSED_ITCH
+            lang = "en";
+            onSwitchLang?.Invoke(lang);
+#else
             lang = language;
             onSwitchLang?.Invoke(language);
             LocalStorage.SetKey(LANG_KEY, lang);
+#endif
         }
     }
 }

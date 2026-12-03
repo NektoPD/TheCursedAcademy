@@ -79,7 +79,9 @@ namespace YG
             }
 
             saves.idSave++;
-#if !UNITY_EDITOR
+#if CURSED_ITCH
+            YGInsides.SaveLocal();
+#elif !UNITY_EDITOR
             if (infoYG.Storage.saveLocal)
                 YGInsides.SaveLocal();
 
@@ -101,7 +103,9 @@ namespace YG.Insides
 
         public static void LoadProgress()
         {
-#if !UNITY_EDITOR
+#if CURSED_ITCH
+            LoadLocal();
+#elif !UNITY_EDITOR
             if (infoYG.Storage.saveCloud)
                 LoadCloud();
             else 

@@ -26,7 +26,11 @@ namespace UI.FortuneWheel
         private string _pendingRerollRewardId;
         private Coroutine _rerollAdLoadRoutine;
 
+#if CURSED_ITCH
+        private bool HasRewardChoiceControls => false;
+#else
         private bool HasRewardChoiceControls => _claimButton != null;
+#endif
 
         private void BindRerollControls()
         {
@@ -176,7 +180,7 @@ namespace UI.FortuneWheel
 
         private static bool CanShowRerollAd()
         {
-#if RewardedAdv_yg
+#if RewardedAdv_yg && !CURSED_ITCH
             return !YG2.nowInterAdv && !YG2.nowRewardAdv;
 #else
             return false;
@@ -185,7 +189,7 @@ namespace UI.FortuneWheel
 
         private void RefreshRewardChoiceControls()
         {
-            bool choosingReward = _waitingForRewardChoice && !_isDemo;
+            bool choosingReward = HasRewardChoiceControls && _waitingForRewardChoice && !_isDemo;
             if (_claimButton != null)
             {
                 _claimButton.interactable = choosingReward && !_rerollAdPending;
@@ -195,6 +199,9 @@ namespace UI.FortuneWheel
             if (_rerollButton == null)
                 return;
 
+#if CURSED_ITCH
+            _rerollButton.gameObject.SetActive(false);
+#else
             _rerollButton.gameObject.SetActive(choosingReward && !_rerollUsed);
             _rerollButton.interactable = choosingReward && !_rerollUsed && !_rerollAdPending
                 && CanShowRerollAd();
@@ -207,6 +214,7 @@ namespace UI.FortuneWheel
                 : _rerollAdPending
                     ? Translator.Translate("Загрузка\nрекламы", "Loading\nad", "Reklam\nyükleniyor")
                     : Translator.Translate("Реролл", "Reroll", "Yeniden çevir") + "\n<sprite=\"ad_icon\" index=0>";
+#endif
         }
     }
 }

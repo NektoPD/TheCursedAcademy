@@ -47,6 +47,7 @@ namespace Utils
 
         private void TryUploadSavedRecord()
         {
+#if !CURSED_ITCH
             if (!YG2.isSDKEnabled || !YG2.player.auth)
                 return;
 
@@ -54,6 +55,7 @@ namespace Utils
 
             if (saved > 0f)
                 YG2.SetLBTimeConvert(_leaderboard, saved);
+#endif
         }
     }
 }
