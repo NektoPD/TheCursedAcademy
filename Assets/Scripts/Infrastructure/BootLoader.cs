@@ -41,7 +41,9 @@ namespace Infrastructure
             _perkController.Initialize();
             _wallet.Initialize();
             
+#if !CURSED_CRAZYGAMES
             YG2.ReviewShow();
+#endif
         }
     }
 }

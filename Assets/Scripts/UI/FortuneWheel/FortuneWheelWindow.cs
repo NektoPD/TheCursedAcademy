@@ -355,8 +355,10 @@ namespace UI.FortuneWheel
                 if (winningIndex >= 0 && winningIndex < _slots.Count)
                     _slots[winningIndex].PlayPulse();
 
+#if !CURSED_CRAZYGAMES
                 float resultHoldDuration = isReroll ? _rerollResultHoldDuration : _holdDelayBeforeClose;
                 yield return new WaitForSecondsRealtime(resultHoldDuration);
+#endif
 
                 if (!isReroll)
                 {

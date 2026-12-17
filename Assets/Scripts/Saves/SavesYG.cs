@@ -7,6 +7,9 @@ namespace YG
 {
     public partial class SavesYG
     {
+#if CURSED_CRAZYGAMES
+        public float BestRunSeconds;
+#endif
         public int money = 1;
         public string newPlayerName = "Hello!";
         public bool[] openLevels = new bool[3];

@@ -18,6 +18,9 @@ namespace Utils
 
         public void ChangeScene(int idScene)
         {
+#if CURSED_CRAZYGAMES
+            YG.CrazyBridge.BeginTransition();
+#endif
             GameTimeScale.Set(1f);
 
             _loadingSceneOperation = SceneManager.LoadSceneAsync(idScene);

@@ -6,7 +6,11 @@
 
         public class EnvirData
         {
+#if CURSED_CRAZYGAMES
+            public string language = CrazyBridge.Language;
+#else
             public string language = "ru";
+#endif
             public string domain = "ru";
             public string deviceType = "desktop";
             public bool isDesktop = true;
@@ -43,7 +47,13 @@
         [InitYG_0]
         private static void InitEnvirData()
         {
-#if !UNITY_EDITOR
+#if CURSED_CRAZYGAMES
+            envir.language = envir.browserLang = CrazyBridge.Language;
+            envir.deviceType = CrazyBridge.Device();
+            envir.isMobile = envir.deviceType == "mobile";
+            envir.isTablet = envir.deviceType == "tablet";
+            envir.isDesktop = !envir.isMobile && !envir.isTablet;
+#elif !UNITY_EDITOR
             Message("Init Envir inGame");
             iPlatform.InitEnirData();
 #else
@@ -54,7 +64,10 @@
 
         public static void GetEnvirData()
         {
-#if !UNITY_EDITOR
+#if CURSED_CRAZYGAMES
+            InitEnvirData();
+            GetDataInvoke();
+#elif !UNITY_EDITOR
             iPlatform.GetEnvirData();
 #else
             InitEnvirForEditor();

@@ -32,8 +32,12 @@ namespace UI
         private void OnEnable()
         {
             _exit.onClick.AddListener(Exit);
+#if CURSED_CRAZYGAMES
+            _adsExit.gameObject.SetActive(false);
+#else
             _adsExit.onClick.AddListener(Ads);
             YandexGame.RewardVideoEvent += OnRevardedShow;
+#endif
         }
 
         private void OnDisable()

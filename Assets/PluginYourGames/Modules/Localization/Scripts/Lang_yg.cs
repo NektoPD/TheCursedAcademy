@@ -7,7 +7,11 @@ namespace YG
     {
         private const string LANG_KEY = "langYG";
 
+#if CURSED_CRAZYGAMES
+        public static string lang = CrazyBridge.Language;
+#else
         public static string lang = "ru";
+#endif
         public static Action<string> onSwitchLang;
         public static Action<string> onCorrectLang;
 
@@ -17,6 +21,9 @@ namespace YG
 #if UNITY_EDITOR
             onSwitchLang = null;  // Reset static for ESC
 #endif
+#if CURSED_CRAZYGAMES
+            lang = CrazyBridge.Language;
+#else
             if (infoYG.Localization.setLanguageMod == InfoYG.LocalizationSettings.SetLangMod.DoNotChangeLanguageStartup)
             {
                 return;
@@ -37,6 +44,7 @@ namespace YG
                     lang = LocalStorage.GetKey(LANG_KEY);
                 }
             }
+#endif
         }
 
         [StartYG]
@@ -47,7 +55,9 @@ namespace YG
 
         public static void GetLanguage()
         {
-#if !UNITY_EDITOR
+#if CURSED_CRAZYGAMES
+            lang = CrazyBridge.Language;
+#elif !UNITY_EDITOR
             lang = iPlatform.GetLanguage();
 #else
             string langSim = infoYG.Simulation.language;
@@ -68,9 +78,14 @@ namespace YG
 
         public static void SwitchLanguage(string language)
         {
+#if CURSED_CRAZYGAMES
+            lang = CrazyBridge.Language;
+            onSwitchLang?.Invoke(lang);
+#else
             lang = language;
             onSwitchLang?.Invoke(language);
             LocalStorage.SetKey(LANG_KEY, lang);
+#endif
         }
     }
 }

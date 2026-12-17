@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html,body { margin:0; height:100%; overflow:hidden; background:#0b1020; color:#fff2d4;
+      user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none }
+    body { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; box-sizing:border-box;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+    canvas { width:min(100%,177.7778vh); height:auto; max-height:100%; aspect-ratio:16/9; outline:none }
+    #status { position:absolute; font:16px sans-serif }
+  </style>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+</head>
+<body>
+  <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+  <div id="status">Loading…</div>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    (function () {
+    const label = document.getElementById("status");
+    const state = window.academy = { sdk:null, muted:false, device:"desktop", writable:false };
+    async function launch() {
+      try {
+        const sdk = window.CrazyGames.SDK;
+        let timer;
+        try {
+          await Promise.race([sdk.init(), new Promise((_, reject) => {
+            timer = setTimeout(() => reject(Error("SDK init timeout")), 15000);
+          })]);
+        } finally { clearTimeout(timer); }
+        state.sdk = sdk;
+        const info = sdk.user.systemInfo || {};
+        if (info.device && ["mobile","tablet"].includes(info.device.type)) state.device = info.device.type;
+        const settingsChanged = settings => { state.muted = !!settings.muteAudio; };
+        settingsChanged(sdk.game.settings || {});
+        sdk.game.addSettingsChangeListener(settingsChanged);
+      } catch (error) {
+        console.warn("CrazyGames initialization", error);
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) state.device = "mobile";
+      }
+      await createUnityInstance(document.getElementById("unity-canvas"), {
+        dataUrl:"Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl:"Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl:"Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl:"StreamingAssets",
+        companyName:{{{ JSON.stringify(COMPANY_NAME) }}},
+        productName:{{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion:{{{ JSON.stringify(PRODUCT_VERSION) }}},
+        devicePixelRatio:Math.min(window.devicePixelRatio || 1, 2)
+      }, progress => { label.textContent = "Loading " + Math.round(progress * 100) + "%"; });
+      label.remove();
+    }
+    launch().catch(error => {
+      console.error(error);
+      label.textContent = "Unable to load the game. Please reload.";
+    });
+    })();
+  </script>
+</body>
+</html>

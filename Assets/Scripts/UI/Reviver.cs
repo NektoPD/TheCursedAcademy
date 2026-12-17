@@ -23,8 +23,12 @@ namespace UI
 
         private void OnEnable()
         {
+#if CURSED_CRAZYGAMES
+            _revive.gameObject.SetActive(false);
+#else
             _revive.onClick.AddListener(Ads);
             YandexGame.RewardVideoEvent += Revive;
+#endif
         }
 
         private void OnDisable()

@@ -96,11 +96,17 @@ namespace CharacterLogic.InputHandler
         public void EnableMovement()
         {
             _playerInput.Enable();
+#if CURSED_CRAZYGAMES
+            CrazyBridge.ControlsEnabled = true;
+#endif
         }
 
         public void DisableMovement()
         {
             _playerInput.Disable();
+#if CURSED_CRAZYGAMES
+            CrazyBridge.ControlsEnabled = false;
+#endif
             RefreshJoystickVisibility();
         }
 

@@ -97,7 +97,11 @@ namespace AudioLogic
         private void OnInBackgroundChange(bool inBackground)
         {
             AudioListener.pause = inBackground;
+#if CURSED_CRAZYGAMES
+            YG.CrazyBridge.SetBackground(inBackground);
+#else
             AudioListener.volume = inBackground ? 0f : 1f;
+#endif
         }
     }
 }

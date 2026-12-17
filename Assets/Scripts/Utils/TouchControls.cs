@@ -19,7 +19,7 @@ namespace Utils
             if (!device.isDesktop || device.isMobile || device.isTablet)
                 return true;
 
-#if UNITY_WEBGL
+#if UNITY_WEBGL && !CURSED_CRAZYGAMES
             return CursedAcademy_PrefersTouchControls() != 0;
 #else
             return false;

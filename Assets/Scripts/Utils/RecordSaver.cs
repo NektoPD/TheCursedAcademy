@@ -28,7 +28,11 @@ namespace Utils
 
         public float GetSavedRecordSeconds()
         {
+#if CURSED_CRAZYGAMES
+            return YG2.saves.BestRunSeconds;
+#else
             return PlayerPrefs.GetFloat(PrefKey, 0f);
+#endif
         }
 
         public void SaveRecordNow()
@@ -38,8 +42,13 @@ namespace Utils
 
             if (current > saved)
             {
+#if CURSED_CRAZYGAMES
+                YG2.saves.BestRunSeconds = current;
+                YG2.SaveProgress();
+#else
                 PlayerPrefs.SetFloat(PrefKey, current);
                 PlayerPrefs.Save();
+#endif
             }
 
             TryUploadSavedRecord();
@@ -47,6 +56,7 @@ namespace Utils
 
         private void TryUploadSavedRecord()
         {
+#if !CURSED_CRAZYGAMES
             if (!YG2.isSDKEnabled || !YG2.player.auth)
                 return;
 
@@ -54,6 +64,7 @@ namespace Utils
 
             if (saved > 0f)
                 YG2.SetLBTimeConvert(_leaderboard, saved);
+#endif
         }
     }
 }
